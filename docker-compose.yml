@@ -1,0 +1,18 @@
+services:
+  pathfolio:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      PROFILE_DB: /app/data/profiles.sqlite
+    volumes:
+      - pathfolio_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  pathfolio_data:

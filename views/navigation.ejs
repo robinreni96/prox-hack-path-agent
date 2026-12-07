@@ -1,0 +1,13 @@
+<header><div class="bar">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Pathfolio</a>
+  <% if (user) { %><nav aria-label="Workspace">
+    <span class="ai-indicator <%= aiActive ? 'ai-on' : 'ai-off' %>" title="<%= aiActive ? 'AI features enabled' : 'AI features disabled or unconfigured' %>">
+      <span class="ai-dot" aria-hidden="true"></span>AI <%= aiActive ? "On" : "Off" %>
+    </span>
+    <a href="/"><%= user.name %>’s workspace</a>
+    <a href="/profile/gaps">Gap analysis</a>
+    <a href="/profile/path">Learning path</a>
+    <% if (user.role === "admin") { %><a href="/admin">Manage users</a><% } %>
+    <form action="/logout" method="post"><button class="text-button">Sign out</button></form>
+  </nav><% } %>
+</div></header>

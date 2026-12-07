@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learner profile · Pathfolio</title>
+  <link rel="stylesheet" href="/assets/profile.css">
+  <script src="/assets/profile.js" defer></script>
+</head>
+<body>
+  <%- include("navigation") %>
+  <main class="profile-editor" aria-label="Learner profile">
+    <form class="panel" id="profile-form" action="/profile/experience" method="post">
+      <% if (errors.length) { %><div class="notice error" role="alert"><%= errors.join(" ") %></div><% } %>
+      <% if (showImport) { %><section class="resume-import" aria-labelledby="resume-title">
+        <h2 id="resume-title">Start with your résumé</h2>
+        <p class="hint" id="resume-help">Import a PDF, DOCX, or TXT file (up to 5 MB), or fill in your profile below. When AI is enabled, it drafts a numbered summary for your review.</p>
+        <input type="file" id="resume-file" aria-label="Import résumé" aria-describedby="resume-help" accept=".pdf,.docx,.txt">
+        <p id="import-status" role="status" aria-live="polite"></p>
+      </section>
+      <% } %><div id="import-notice" class="notice info" role="status" aria-live="polite" hidden></div>
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title">Current skills</h2>
+        <p class="hint">Choose the skills you use and your level in each.</p>
+        <div class="column-labels" aria-hidden="true"><span>Skill</span><span>Level</span></div>
+        <div id="rows">
+          <% for (const entry of profile.skills.length ? profile.skills : [null]) { %>
+            <%- include("skill-row", { entry }) %>
+          <% } %>
+        </div>
+        <template id="row-template"><%- include("skill-row", { entry: null }) %></template>
+        <button type="button" id="add" class="add">+ Add skill</button>
+      </section>
+      <section>
+        <label class="heading" for="experience">Your experience</label>
+        <p class="hint" id="experience-help">Summarize the work and projects you want your learning plan to build on.</p>
+        <textarea id="experience" name="experience" rows="12" required maxlength="4000" aria-describedby="experience-help" placeholder="e.g. I’ve built APIs in Python for two years."><%= profile.experience %></textarea>
+      </section>
+      <button class="save" type="submit">Save and continue to learning goal →</button>
+      <a class="reset-link" href="/profile/reset">Reset profile</a>
+    </form>
+  </main>
+</body>
+</html>

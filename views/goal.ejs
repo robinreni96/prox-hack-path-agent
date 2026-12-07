@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include("head", { title: "Learning goal" }) %>
+  <script src="/assets/goal.js" defer></script>
+</head>
+<body>
+  <%- include("navigation") %>
+  <main class="profile-editor goal-page" aria-label="Learning goal">
+    <form class="panel goal-panel" id="profile-form" action="/profile/goal" method="post">
+      <div class="goal-back-row">
+        <a href="/?start=manual">← Edit skills and experience</a>
+        <% if (profile.goal) { %>
+          <a href="/">Back to dashboard</a>
+        <% } %>
+      </div>
+
+      <% if (error) { %>
+        <p class="error" role="alert"><%= error %></p>
+      <% } %>
+
+      <section class="goal-section">
+        <label class="heading" for="goal">Learning goal</label>
+        <p class="hint" id="goal-help">Describe the role, project, or stack you want to work toward—feel free to include context, target deliverables, or timeline (up to 1,200 characters).</p>
+        <textarea id="goal" name="goal" rows="8" required maxlength="1200" aria-describedby="goal-help" placeholder="e.g. Build a full-stack task API with TypeScript and Express, backed by PostgreSQL, containerized with Docker, and covered by automated integration tests."><%= profile.goal %></textarea>
+      </section>
+
+      <section class="goal-tools" aria-label="Goal suggestions">
+        <div class="goal-tools-head">
+          <div>
+            <h2>Need ideas?</h2>
+            <p class="hint">Use your saved skills and experience summary to request tailored suggestions, then choose or edit a goal above.</p>
+          </div>
+          <button type="button" class="secondary-action" id="suggest">Suggest learning goals</button>
+        </div>
+        <p id="goal-status" role="status"></p>
+        <div id="goal-choices"></div>
+      </section>
+
+      <div class="actions goal-actions">
+        <button class="save" type="submit">Save profile <span aria-hidden="true">→</span></button>
+        <% if (saved) { %><span id="saved" role="status">✓ Profile saved</span><% } %>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

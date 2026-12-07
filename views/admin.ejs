@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><%- include("head", { title: "Manage users" }) %></head>
+<body>
+  <%- include("navigation") %>
+  <main class="dashboard">
+    <h1>Manage <em>users.</em></h1>
+    <div class="actions"><a href="/admin/users/new" class="save">Create learner</a></div>
+
+    <section class="panel" aria-labelledby="ai-settings-heading">
+      <div class="panel-head">
+        <h2 id="ai-settings-heading">AI &amp; LLM features</h2>
+        <span class="status-badge <%= aiEnabled ? 'status-done' : 'status-todo' %>"><%= aiEnabled ? "Enabled" : "Disabled" %></span>
+      </div>
+      <p class="hint">
+        Controls LLM-powered résumé summaries, goal suggestions, gap analysis, and learning paths for all users.
+        When disabled, the app runs in deterministic local/skill-graph mode. Provider: <strong><%= provider %></strong>.
+      </p>
+      <form method="post" action="/admin/settings/ai">
+        <button class="<%= aiEnabled ? 'secondary-action' : 'save' %>" type="submit" name="ai" value="<%= aiEnabled ? 'disable' : 'enable' %>">
+          <%= aiEnabled ? "Disable AI / LLM features" : "Enable AI / LLM features" %>
+        </button>
+      </form>
+    </section>
+
+    <div class="panel table-panel">
+      <table>
+        <caption>Workspace accounts</caption>
+        <thead><tr><th>User</th><th>Role</th><th>Profile</th><th>Access</th><th>Action</th></tr></thead>
+        <tbody>
+          <% for (const member of users) { %>
+            <tr>
+              <td><strong><%= member.name %></strong><small><%= member.email %></small></td>
+              <td><%= member.role %></td>
+              <td><%= member.has_profile ? "Saved" : "Getting started" %></td>
+              <td><%= member.active ? "Active" : "Disabled" %></td>
+              <td>
+                <% if (member.role === "learner") { %>
+                  <a href="/admin/users/<%= member.id %>/edit">Edit user</a>
+                  <form method="post" action="/admin/users/<%= member.id %>/access">
+                    <button class="text-button" name="access" value="<%= member.active ? 'disable' : 'enable' %>">
+                      <%= member.active ? "Disable" : "Enable" %> access
+                    </button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

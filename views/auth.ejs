@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><%- include("head", {title: "Sign in"}) %></head>
+<body><%- include("navigation") %><main>
+<aside class="intro"><h1>Your learning<br><em>workspace.</em></h1><p>Sign in with the credentials from your administrator.</p></aside>
+<form class="panel account-form" method="post" action="/login">
+<h2>Sign in</h2>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<label>Username or email<input type="text" name="username" value="<%= username %>" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" maxlength="256" required></label>
+<div class="actions"><button class="save">Sign in</button></div>
+</form></main></body></html>

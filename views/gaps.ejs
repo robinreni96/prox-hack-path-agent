@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include("head", { title: "Gap analysis" }) %>
+</head>
+<body>
+  <%- include("navigation") %>
+  <main class="dashboard" aria-label="Skill gap analysis">
+    <div class="dashboard-header">
+      <div>
+        <h1>Gap <em>analysis.</em></h1>
+        <p class="hint">Missing skills for your goal, starting from the skill graph. Add or remove skills to tailor your target list.</p>
+      </div>
+      <div class="actions">
+        <a class="save" href="/profile/path">View learning path →</a>
+        <form action="/profile/gaps/refresh" method="post">
+          <button class="secondary-action" type="submit">Re-run analysis</button>
+        </form>
+        <a class="secondary-action" href="/">Back to profile</a>
+      </div>
+    </div>
+
+    <% if (refreshed) { %>
+      <p class="notice saved-banner" role="status">✓ Gap analysis refreshed from your profile and skill graph.</p>
+    <% } %>
+    <% if (error) { %>
+      <p class="error" role="alert"><%= error %></p>
+    <% } %>
+
+    <section class="panel" aria-labelledby="gap-goal-heading">
+      <div class="panel-head">
+        <h2 id="gap-goal-heading">Target goal</h2>
+        <span class="source-badge"><%= analysis.source === "ai" ? "AI + Skill Graph" : "Skill Graph" %></span>
+      </div>
+      <p class="goal-display"><%= profile.goal %></p>
+    </section>
+
+    <section class="panel" aria-labelledby="missing-heading">
+      <div class="panel-head">
+        <h2 id="missing-heading">Missing skills (<%= analysis.missing.length %>)</h2>
+        <a href="/profile/goal">Change goal</a>
+      </div>
+      <% if (analysis.missing.length) { %>
+        <ol class="gap-list">
+          <% for (const item of analysis.missing) { %>
+            <li class="gap-item">
+              <div class="gap-info">
+                <div class="gap-title-row">
+                  <strong class="gap-name"><%= item.name %></strong>
+                  <% if (item.parentName) { %>
+                    <span class="parent-chip">Parent: <%= item.parentName %></span>
+                  <% } %>
+                  <span class="origin-badge origin-<%= item.origin %>">
+                    <%= item.origin === "graph" ? "Skill graph" : item.origin === "ai" ? "AI suggested" : "Added" %>
+                  </span>
+                </div>
+                <p class="gap-reason"><%= item.reason %></p>
+              </div>
+              <form action="/profile/gaps/remove" method="post">
+                <input type="hidden" name="name" value="<%= item.name %>">
+                <button class="remove-gap" type="submit" aria-label="Remove <%= item.name %>">Remove</button>
+              </form>
+            </li>
+          <% } %>
+        </ol>
+      <% } else { %>
+        <p class="hint">No missing skills listed right now. Add a skill below or re-run the analysis.</p>
+      <% } %>
+    </section>
+
+    <section class="panel" aria-labelledby="add-gap-heading">
+      <h2 id="add-gap-heading">Add a missing skill</h2>
+      <p class="hint">Pick a skill from the catalog or enter a custom skill to include in your gap list.</p>
+      <form class="add-gap-form" action="/profile/gaps/add" method="post">
+        <div class="add-gap-fields">
+          <label>
+            <span>From skill catalog</span>
+            <select name="skillId">
+              <option value="">Choose a skill…</option>
+              <% for (const skill of catalog) { %>
+                <option value="<%= skill.id %>"><%= skill.name %></option>
+              <% } %>
+            </select>
+          </label>
+          <label>
+            <span>Or custom skill</span>
+            <input type="text" name="customSkill" maxlength="80" placeholder="e.g. ChromaDB or Pydantic">
+          </label>
+        </div>
+        <label class="reason-field">
+          <span>Why it’s needed (optional)</span>
+          <input type="text" name="reason" maxlength="200" placeholder="e.g. Needed for vector search in my target project.">
+        </label>
+        <div class="actions">
+          <button class="save" type="submit">+ Add to gap list</button>
+        </div>
+      </form>
+    </section>
+
+    <% if (analysis.covered.length) { %>
+      <section class="panel" aria-labelledby="covered-heading">
+        <div class="panel-head">
+          <h2 id="covered-heading">Already covered by your profile</h2>
+          <a href="/?start=manual">Edit skills</a>
+        </div>
+        <ul class="skill-grid">
+          <% for (const skill of analysis.covered) { %>
+            <li class="skill-card">
+              <span class="skill-name"><%= skill.name %></span>
+              <span class="level-badge level-<%= skill.level.toLowerCase() %>"><%= skill.level %></span>
+            </li>
+          <% } %>
+        </ul>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

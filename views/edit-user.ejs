@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><%- include("head", {title: creating ? "Create learner" : "Edit user"}) %></head><body><%- include("navigation") %>
+<main><aside class="intro"><h1><%= creating ? "Create" : "Edit" %> <em>learner.</em></h1></aside>
+<form class="panel account-form" method="post"><h2><%= creating ? "Learner credentials" : "Account details" %></h2>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<label>Username<input name="username" value="<%= member.username %>" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
+<% if (creating) { %><label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required></label>
+<p class="hint">Use at least 10 characters.</p><% } %>
+<label>Display name (optional)<input name="name" value="<%= member.name %>" maxlength="254"></label>
+<div class="actions"><button class="save"><%= creating ? "Create learner" : "Save changes" %></button><a href="/admin">Cancel</a></div>
+</form></main></body></html>

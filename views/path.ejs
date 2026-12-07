@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include("head", { title: "Learning path" }) %>
+</head>
+<body>
+  <%- include("navigation") %>
+  <main class="dashboard" aria-label="Learning path and progress">
+    <div class="dashboard-header">
+      <div>
+        <h1>Learning <em>path.</em></h1>
+        <p class="hint"><%= path.summary %></p>
+      </div>
+      <div class="actions">
+        <form action="/profile/path/refresh" method="post">
+          <button class="secondary-action" type="submit">Regenerate path</button>
+        </form>
+        <a class="secondary-action" href="/profile/gaps">Edit gap list</a>
+      </div>
+    </div>
+
+    <% if (refreshed) { %>
+      <p class="notice saved-banner" role="status">✓ Learning path regenerated from your current gap list.</p>
+    <% } %>
+    <% if (error) { %>
+      <p class="error" role="alert"><%= error %></p>
+    <% } %>
+
+    <% if (path.lastChange) { %>
+      <section class="panel change-banner" role="status" aria-labelledby="change-heading">
+        <div class="panel-head">
+          <h2 id="change-heading">Path updated · <%= path.lastChange.reason %></h2>
+          <form action="/profile/path/dismiss-changes" method="post">
+            <button class="text-button" type="submit">Dismiss</button>
+          </form>
+        </div>
+        <ul class="change-list">
+          <% if (path.lastChange.carriedOver.length) { %>
+            <li><strong>Progress preserved:</strong> kept completed status for <%= path.lastChange.carriedOver.join(", ") %>.</li>
+          <% } %>
+          <% if (path.lastChange.added.length) { %>
+            <li><strong>Added to path:</strong> <%= path.lastChange.added.join(", ") %>.</li>
+          <% } %>
+          <% if (path.lastChange.removed.length) { %>
+            <li><strong>Removed from path:</strong> <%= path.lastChange.removed.join(", ") %>.<% if (path.lastChange.removedCompleted.length) { %> (<%= path.lastChange.removedCompleted.join(", ") %> had already been completed.)<% } %></li>
+          <% } %>
+        </ul>
+      </section>
+    <% } %>
+
+    <section class="stats-grid" aria-label="Progress summary">
+      <div class="stat-card">
+        <span class="stat-value"><%= progress.completed %> / <%= progress.total %></span>
+        <span class="stat-label">Steps done</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= progress.percent %>%</span>
+        <span class="stat-label">Progress</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">~<%= progress.remainingHours %>h</span>
+        <span class="stat-label">Remaining effort</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= path.source === "ai" ? "AI" : "Graph" %></span>
+        <span class="stat-label"><%= path.source === "ai" ? "AI + Skill Graph" : "Skill Graph" %></span>
+      </div>
+    </section>
+
+    <% if (progress.total > 0) { %>
+      <div class="progress-track" role="progressbar" aria-label="Learning path completion" aria-valuenow="<%= progress.percent %>" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" style="width: <%= progress.percent %>%"></div>
+      </div>
+    <% } %>
+
+    <% if (progress.nextStep) {
+      const nextLearn = progress.nextStep.learnItems ?? [];
+      const nextPractice = progress.nextStep.practiceItems ?? [];
+      const nextChecked = nextLearn.filter(i => i.done).length + nextPractice.filter(i => i.done).length;
+      const nextTotal = nextLearn.length + nextPractice.length;
+      const nextReady = nextTotal > 0 && nextChecked === nextTotal;
+    %>
+      <section class="panel up-next-panel" aria-labelledby="up-next-heading">
+        <div class="panel-head">
+          <h2 id="up-next-heading">Up next · Step <%= progress.nextStepIndex %> of <%= progress.total %></h2>
+          <span class="skill-pill"><%= progress.nextStep.skill %></span>
+        </div>
+        <h3 class="step-title"><%= progress.nextStep.title %></h3>
+        <p class="hint">
+          Checklist progress: <strong><%= nextChecked %> / <%= nextTotal %></strong> completed.
+          <% if (nextReady) { %>All items done — you can complete this step and move to the next one.<% } else { %>Check off every item below in <a href="#<%= progress.nextStep.id %>">Step <%= progress.nextStepIndex %></a> to unlock completion.<% } %>
+        </p>
+        <% if (nextReady) { %>
+          <form class="complete-form" action="/profile/path/steps/<%= progress.nextStep.id %>" method="post">
+            <input type="hidden" name="status" value="done">
+            <input type="text" name="evidence" maxlength="240" placeholder="Optional note: what did you build or learn?">
+            <button class="save" type="submit">Complete &amp; move to next →</button>
+          </form>
+        <% } %>
+      </section>
+    <% } else if (progress.allDone) { %>
+      <section class="panel complete-banner" role="status" aria-labelledby="complete-heading">
+        <h2 id="complete-heading">✓ All steps complete</h2>
+        <p class="hint">You’ve finished every step in this learning path for: <strong><%= profile.goal %></strong></p>
+        <div class="actions">
+          <a class="save" href="/?start=manual">Update your skills</a>
+          <a class="secondary-action" href="/profile/goal">Set a new goal</a>
+        </div>
+      </section>
+    <% } %>
+
+    <section class="panel" aria-labelledby="roadmap-heading">
+      <div class="panel-head">
+        <h2 id="roadmap-heading">Step-by-step roadmap</h2>
+        <a href="/profile/gaps">Change path skills</a>
+      </div>
+      <% if (path.steps.length) { %>
+        <ol class="path-timeline">
+          <% path.steps.forEach((step, index) => {
+            const isDone = step.status === "done";
+            const isNext = progress.nextStep?.id === step.id;
+            const learnItems = step.learnItems ?? [];
+            const practiceItems = step.practiceItems ?? [];
+            const learnDone = learnItems.filter(i => i.done).length;
+            const practiceDone = practiceItems.filter(i => i.done).length;
+            const totalChecks = learnItems.length + practiceItems.length;
+            const doneChecks = learnDone + practiceDone;
+            const readyToComplete = totalChecks > 0 && doneChecks === totalChecks;
+          %>
+            <li id="<%= step.id %>" class="path-step <%= isDone ? 'is-done' : '' %> <%= isNext ? 'is-next' : '' %>">
+              <div class="step-marker" aria-hidden="true"><%= isDone ? "✓" : index + 1 %></div>
+              <details class="step-card step-dropdown" <%= openSection === step.id ? "open" : "" %>>
+                <summary class="step-summary">
+                  <div class="step-summary-main">
+                    <div class="gap-title-row">
+                      <span class="skill-pill"><%= step.skill %></span>
+                      <% if (isDone) { %>
+                        <span class="status-badge status-done">Completed</span>
+                      <% } else if (isNext) { %>
+                        <span class="status-badge status-next">Up next</span>
+                      <% } else { %>
+                        <span class="status-badge status-todo">Upcoming</span>
+                      <% } %>
+                      <% if (step.parentSkill) { %>
+                        <span class="parent-chip">Builds on: <%= step.parentSkill %></span>
+                      <% } %>
+                      <span class="hours-pill">~<%= step.estimatedHours %> <%= step.estimatedHours === 1 ? "hr" : "hrs" %></span>
+                      <span class="hours-pill"><%= doneChecks %> / <%= totalChecks %> done</span>
+                    </div>
+                    <h3 class="step-title"><%= step.title %></h3>
+                  </div>
+                  <span class="step-chevron" aria-hidden="true">▸</span>
+                </summary>
+
+                <div class="step-body">
+                  <div class="checklist-box">
+                    <div class="checklist-head static">
+                      <strong>Things to learn</strong>
+                      <span><%= learnDone %> / <%= learnItems.length %></span>
+                    </div>
+                    <ul class="checklist">
+                      <% for (const item of learnItems) { %>
+                        <li class="checklist-item <%= item.done ? 'checked' : '' %>">
+                          <form action="/profile/path/steps/<%= step.id %>/check" method="post">
+                            <input type="hidden" name="kind" value="learn">
+                            <input type="hidden" name="itemId" value="<%= item.id %>">
+                            <input type="hidden" name="done" value="<%= item.done ? '0' : '1' %>">
+                            <label>
+                              <input type="checkbox" <%= item.done ? "checked" : "" %> onchange="this.form.submit()">
+                              <span><%= item.text %></span>
+                            </label>
+                          </form>
+                        </li>
+                      <% } %>
+                    </ul>
+                  </div>
+
+                  <div class="checklist-box practice-box">
+                    <div class="checklist-head static">
+                      <strong>Hands-on practice</strong>
+                      <span><%= practiceDone %> / <%= practiceItems.length %></span>
+                    </div>
+                    <ul class="checklist">
+                      <% for (const item of practiceItems) { %>
+                        <li class="checklist-item <%= item.done ? 'checked' : '' %>">
+                          <form action="/profile/path/steps/<%= step.id %>/check" method="post">
+                            <input type="hidden" name="kind" value="practice">
+                            <input type="hidden" name="itemId" value="<%= item.id %>">
+                            <input type="hidden" name="done" value="<%= item.done ? '0' : '1' %>">
+                            <label>
+                              <input type="checkbox" <%= item.done ? "checked" : "" %> onchange="this.form.submit()">
+                              <span><%= item.text %></span>
+                            </label>
+                          </form>
+                        </li>
+                      <% } %>
+                    </ul>
+                  </div>
+
+                  <% if (isDone && step.evidence) { %>
+                    <p class="step-evidence"><strong>Completed note:</strong> <%= step.evidence %></p>
+                  <% } %>
+
+                  <div class="step-controls">
+                    <% if (isDone) { %>
+                      <form action="/profile/path/steps/<%= step.id %>" method="post">
+                        <input type="hidden" name="status" value="todo">
+                        <button class="text-button" type="submit">Mark not done</button>
+                      </form>
+                    <% } else if (readyToComplete) { %>
+                      <form class="complete-form compact" action="/profile/path/steps/<%= step.id %>" method="post">
+                        <input type="hidden" name="status" value="done">
+                        <input type="text" name="evidence" maxlength="240" placeholder="Optional completion note…">
+                        <button class="save" type="submit">Complete &amp; move to next →</button>
+                      </form>
+                    <% } else { %>
+                      <p class="unlock-hint">Complete all checklist items (<%= doneChecks %> / <%= totalChecks %> done) to unlock step completion.</p>
+                    <% } %>
+                  </div>
+                </div>
+              </details>
+            </li>
+          <% }); %>
+        </ol>
+      <% } else { %>
+        <p class="hint">No missing skills are in your gap list yet. <a href="/profile/gaps">Review your gap analysis</a> to add skills and build a roadmap.</p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

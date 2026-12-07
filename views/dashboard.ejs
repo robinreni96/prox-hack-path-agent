@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include("head", { title: "Skill profile" }) %>
+</head>
+<body>
+  <%- include("navigation") %>
+  <main class="dashboard" aria-label="Skill profile dashboard">
+    <div class="dashboard-header">
+      <div>
+        <h1>Skill <em>profile.</em></h1>
+        <p class="hint">Your current skills, experience summary, and active learning goal.</p>
+      </div>
+      <div class="actions">
+        <a class="save" href="/profile/gaps">Gap analysis →</a>
+        <a class="secondary-action" href="/profile/path">Learning path</a>
+        <a class="secondary-action" href="/?start=manual">Edit skills &amp; experience</a>
+        <a class="secondary-action" href="/profile/goal">Edit goal</a>
+      </div>
+    </div>
+
+    <% if (saved) { %>
+      <p id="saved" class="notice saved-banner" role="status">✓ Profile saved</p>
+    <% } %>
+
+    <section class="stats-grid" aria-label="Skill summary">
+      <div class="stat-card">
+        <span class="stat-value"><%= ratedSkills.length %></span>
+        <span class="stat-label"><%= ratedSkills.length === 1 ? "Skill" : "Skills" %></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= counts.Advanced %></span>
+        <span class="stat-label">Advanced</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= counts.Intermediate %></span>
+        <span class="stat-label">Intermediate</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value"><%= counts.Beginner %></span>
+        <span class="stat-label">Beginner</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="goal-heading">
+      <div class="panel-head">
+        <h2 id="goal-heading">Learning goal</h2>
+        <a href="/profile/goal">Edit</a>
+      </div>
+      <p class="goal-display"><%= profile.goal %></p>
+    </section>
+
+    <section class="panel" aria-labelledby="skills-heading">
+      <div class="panel-head">
+        <h2 id="skills-heading">Current skills</h2>
+        <a href="/?start=manual">Edit</a>
+      </div>
+      <% if (ratedSkills.length) { %>
+        <ul class="skill-grid">
+          <% for (const skill of ratedSkills) { %>
+            <li class="skill-card">
+              <span class="skill-name"><%= skill.name %></span>
+              <span class="level-badge level-<%= skill.level.toLowerCase() %>"><%= skill.level %></span>
+            </li>
+          <% } %>
+        </ul>
+      <% } else { %>
+        <p class="hint">No skills listed yet. <a href="/?start=manual">Add your current skills</a>.</p>
+      <% } %>
+    </section>
+
+    <section class="panel" aria-labelledby="experience-heading">
+      <div class="panel-head">
+        <h2 id="experience-heading">Experience summary</h2>
+        <a href="/?start=manual">Edit</a>
+      </div>
+      <div class="experience-display"><%= profile.experience %></div>
+    </section>
+
+    <a class="reset-link" href="/profile/reset">Reset profile</a>
+  </main>
+</body>
+</html>

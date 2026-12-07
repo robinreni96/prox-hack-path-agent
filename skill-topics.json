@@ -1,0 +1,1640 @@
+{
+  "SQL": {
+    "learn": [
+      "Relational tables and primary keys",
+      "SELECT queries and filtering with WHERE",
+      "Sorting and pagination with ORDER BY and LIMIT",
+      "INNER, LEFT, and RIGHT JOINs",
+      "Aggregations with GROUP BY and HAVING",
+      "Subqueries and Common Table Expressions (CTEs)",
+      "Window functions",
+      "Indexes and query execution plans"
+    ],
+    "practice": [
+      "Design a normalized 3-table schema with foreign keys",
+      "Write JOIN queries across multiple related tables",
+      "Build a reporting query using GROUP BY and CTEs",
+      "Add an index and inspect query performance with EXPLAIN"
+    ]
+  },
+  "JavaScript": {
+    "learn": [
+      "Variables with let and const",
+      "Primitive types and objects",
+      "Functions and arrow functions",
+      "Array methods (map, filter, reduce)",
+      "Closures and lexical scope",
+      "ES Modules (import and export)",
+      "Promises and async/await",
+      "Error handling with try/catch"
+    ],
+    "practice": [
+      "Write data transformation utilities using map, filter, and reduce",
+      "Fetch JSON from an HTTP endpoint using async/await",
+      "Split logic into reusable ES modules",
+      "Add unit tests covering edge cases and error paths"
+    ]
+  },
+  "Python": {
+    "learn": [
+      "Virtual environments and pip",
+      "Built-in data structures (list, dict, set, tuple)",
+      "Comprehensions and generators",
+      "Functions, type hints, and dataclasses",
+      "File I/O and context managers",
+      "Exception handling",
+      "Modules and package layout",
+      "Testing with pytest"
+    ],
+    "practice": [
+      "Set up an isolated virtual environment and requirements file",
+      "Build a typed CLI script that parses and transforms JSON data",
+      "Use dataclasses to model domain records",
+      "Write pytest unit tests with fixtures"
+    ]
+  },
+  "PostgreSQL": {
+    "learn": [
+      "PostgreSQL data types (JSONB, UUID, arrays)",
+      "Schema migrations and constraints",
+      "Transactions and isolation levels",
+      "B-tree and GIN indexes",
+      "Query profiling with EXPLAIN ANALYZE",
+      "Views and materialized views",
+      "Backup and restore with pg_dump"
+    ],
+    "practice": [
+      "Run PostgreSQL locally and create a versioned schema",
+      "Store and query structured data in a JSONB column",
+      "Wrap multi-step writes in an atomic transaction",
+      "Benchmark a slow query before and after adding an index"
+    ]
+  },
+  "TypeScript": {
+    "learn": [
+      "Primitive types and type inference",
+      "Interfaces and type aliases",
+      "Union and intersection types",
+      "Type narrowing and type guards",
+      "Generics",
+      "Utility types (Partial, Pick, Omit, Record)",
+      "Strict compiler options in tsconfig.json"
+    ],
+    "practice": [
+      "Configure strict TypeScript checking with tsc --noEmit",
+      "Model API request and response payloads with interfaces",
+      "Write a generic helper function with constrained types",
+      "Refactor untyped JavaScript functions to eliminate any"
+    ]
+  },
+  "Node.js": {
+    "learn": [
+      "Node.js runtime and event loop",
+      "package.json scripts and dependency management",
+      "File system operations with node:fs",
+      "Environment variables and configuration",
+      "HTTP servers and request lifecycle",
+      "Streams and buffers",
+      "Built-in test runner (node:test)"
+    ],
+    "practice": [
+      "Create an HTTP server serving JSON endpoints",
+      "Read and write files asynchronously with node:fs/promises",
+      "Load runtime configuration safely from environment variables",
+      "Write automated tests using node:test"
+    ]
+  },
+  "AWS": {
+    "learn": [
+      "IAM users, roles, and least-privilege policies",
+      "VPC networking and security groups",
+      "Compute options (EC2, ECS, Lambda)",
+      "Object storage with S3",
+      "Managed databases with RDS",
+      "CloudWatch logs and metrics",
+      "Cost monitoring and budgets"
+    ],
+    "practice": [
+      "Configure a least-privilege IAM role for an application",
+      "Deploy a small service behind a security group",
+      "Inspect application logs in CloudWatch",
+      "Set up a billing alarm for a sandbox account"
+    ]
+  },
+  "MySQL": {
+    "learn": [
+      "InnoDB storage engine basics",
+      "Data types and character sets (utf8mb4)",
+      "Primary, foreign, and composite keys",
+      "Transactions and locking",
+      "Indexing strategies",
+      "Query analysis with EXPLAIN",
+      "mysqldump backups"
+    ],
+    "practice": [
+      "Create a relational MySQL database with foreign key constraints",
+      "Write parameterized queries from an application client",
+      "Analyze and optimize a multi-table JOIN with EXPLAIN",
+      "Export and restore a database snapshot with mysqldump"
+    ]
+  },
+  "DevOps": {
+    "learn": [
+      "CI/CD pipeline stages",
+      "Infrastructure as Code principles",
+      "Containerization fundamentals",
+      "Environment parity and configuration",
+      "Automated testing gates",
+      "Logging and metrics observability",
+      "Rollback and release strategies"
+    ],
+    "practice": [
+      "Automate linting and tests on every git push",
+      "Build a repeatable container image for an application",
+      "Add health check endpoints and structured logs",
+      "Document a zero-downtime deployment checklist"
+    ]
+  },
+  "Docker": {
+    "learn": [
+      "Images vs containers",
+      "Dockerfile instructions (FROM, COPY, RUN, CMD)",
+      "Multi-stage builds",
+      "Layer caching and .dockerignore",
+      "Volumes and bind mounts",
+      "Container networking and port mapping",
+      "Docker Compose multi-service stacks"
+    ],
+    "practice": [
+      "Write a multi-stage Dockerfile for an application",
+      "Add a .dockerignore to shrink image build context",
+      "Orchestrate an app and database with docker-compose.yml",
+      "Verify container health and inspect logs with docker logs"
+    ]
+  },
+  "Git": {
+    "learn": [
+      "Staging area and atomic commits",
+      "Branching and switching branches",
+      "Merging vs rebasing",
+      "Resolving merge conflicts",
+      "Inspecting history with git log and git diff",
+      "Stashing and reverting changes",
+      "Pull request workflows"
+    ],
+    "practice": [
+      "Create a feature branch and make clean atomic commits",
+      "Resolve a simulated merge conflict cleanly",
+      "Use git diff and git log to audit a change set",
+      "Undo a faulty commit safely using git revert"
+    ]
+  },
+  "React.js": {
+    "learn": [
+      "JSX syntax",
+      "Functional components",
+      "Props and component composition",
+      "Local state with useState",
+      "Side effects with useEffect",
+      "Controlled form inputs",
+      "Conditional and list rendering",
+      "Lifting state up"
+    ],
+    "practice": [
+      "Build a reusable card and list component with props",
+      "Create a controlled form with inline validation",
+      "Fetch remote JSON data and handle loading and error states",
+      "Implement client-side filtering using React state"
+    ]
+  },
+  "NoSQL": {
+    "learn": [
+      "Document, key-value, wide-column, and graph models",
+      "Denormalization vs embedding",
+      "Access-pattern-driven schema design",
+      "Eventual vs strong consistency",
+      "Partition keys and horizontal scaling",
+      "Secondary indexes"
+    ],
+    "practice": [
+      "Model a nested domain entity as a single document",
+      "Compare embedded vs referenced schemas for two query patterns",
+      "Create an index matching a primary read path",
+      "Benchmark read performance on sample document data"
+    ]
+  },
+  "MongoDB": {
+    "learn": [
+      "BSON documents and collections",
+      "CRUD operations",
+      "Query operators and projections",
+      "Embedded documents vs references",
+      "Aggregation pipelines",
+      "Single-field and compound indexes",
+      "Schema validation rules"
+    ],
+    "practice": [
+      "Insert and query nested JSON documents in MongoDB",
+      "Build an aggregation pipeline with $match and $group",
+      "Add a compound index and verify usage with explain()",
+      "Connect an app backend using the official MongoDB driver"
+    ]
+  },
+  "Java": {
+    "learn": [
+      "JVM, JDK, and build tools (Maven/Gradle)",
+      "Classes, interfaces, and records",
+      "Collections framework",
+      "Generics and Optional",
+      "Streams and lambdas",
+      "Checked vs unchecked exceptions",
+      "Unit testing with JUnit"
+    ],
+    "practice": [
+      "Initialize a Maven or Gradle Java project",
+      "Model immutable data using Java records",
+      "Process a collection using Streams and Optional",
+      "Write JUnit tests for core business logic"
+    ]
+  },
+  "PHP": {
+    "learn": [
+      "Modern PHP 8 syntax and strict types",
+      "Composer dependency management and PSR-4 autoloading",
+      "Classes, interfaces, and traits",
+      "Arrays and associative maps",
+      "PDO prepared statements",
+      "HTTP request and response handling",
+      "Testing with PHPUnit"
+    ],
+    "practice": [
+      "Initialize a Composer project with PSR-4 autoloading",
+      "Build a typed service class with strict_types enabled",
+      "Query a SQL database safely with PDO prepared statements",
+      "Add PHPUnit tests for your service methods"
+    ]
+  },
+  "Next.js": {
+    "learn": [
+      "App Router file-based routing",
+      "Layouts and nested routes",
+      "Server Components vs Client Components",
+      "Route Handlers for API endpoints",
+      "Server Actions for form mutations",
+      "Data fetching and caching",
+      "Static vs dynamic rendering"
+    ],
+    "practice": [
+      "Create a multi-page App Router layout with shared navigation",
+      "Build an API Route Handler returning typed JSON",
+      "Implement a form mutation using a Server Action",
+      "Run next build and verify production rendering"
+    ]
+  },
+  "CSS": {
+    "learn": [
+      "Box model (margin, border, padding)",
+      "Selectors and specificity",
+      "Flexbox layouts",
+      "CSS Grid layouts",
+      "Custom properties (CSS variables)",
+      "Responsive media queries",
+      "Accessible focus states"
+    ],
+    "practice": [
+      "Build a responsive navigation bar with Flexbox",
+      "Create an auto-fit card grid using CSS Grid",
+      "Define theme colors using CSS custom properties",
+      "Test layout responsiveness across mobile and desktop widths"
+    ]
+  },
+  "Azure": {
+    "learn": [
+      "Resource groups and subscriptions",
+      "Microsoft Entra ID and RBAC",
+      "Azure App Service and Container Apps",
+      "Azure Storage accounts",
+      "Azure Key Vault for secrets",
+      "Azure Monitor and Application Insights"
+    ],
+    "practice": [
+      "Organize sandbox resources inside a dedicated resource group",
+      "Deploy a web app to Azure App Service or Container Apps",
+      "Store and read an app secret from Azure Key Vault",
+      "Inspect request telemetry in Application Insights"
+    ]
+  },
+  ".NET": {
+    "learn": [
+      ".NET CLI and project files (.csproj)",
+      "NuGet package management",
+      "Dependency injection container",
+      "Configuration and options pattern",
+      "Async programming with Task",
+      "Logging with ILogger",
+      "Testing with xUnit"
+    ],
+    "practice": [
+      "Scaffold a .NET project using dotnet new",
+      "Register and inject a custom service via DI",
+      "Bind typed settings from appsettings.json",
+      "Write xUnit tests and run dotnet test"
+    ]
+  },
+  "Redis": {
+    "learn": [
+      "In-memory key-value data model",
+      "Strings, hashes, lists, and sets",
+      "Sorted sets",
+      "Key expiration (TTL) and eviction policies",
+      "Cache-aside pattern",
+      "Pub/Sub messaging",
+      "Persistence options (RDB and AOF)"
+    ],
+    "practice": [
+      "Cache an expensive query result in Redis with a TTL",
+      "Implement a simple rate limiter using INCR and EXPIRE",
+      "Store session or user metadata in a Redis hash",
+      "Verify cache hits and misses with redis-cli MONITOR"
+    ]
+  },
+  "C#": {
+    "learn": [
+      "Value types vs reference types",
+      "Nullable reference types",
+      "Classes, interfaces, and records",
+      "LINQ queries",
+      "Async/await and CancellationToken",
+      "Pattern matching",
+      "Exception handling"
+    ],
+    "practice": [
+      "Model domain entities with C# records and nullable types",
+      "Filter and project collections using LINQ",
+      "Write an async method supporting CancellationToken",
+      "Cover edge cases with unit tests"
+    ]
+  },
+  "QA": {
+    "learn": [
+      "Test planning and test cases",
+      "Unit, integration, and end-to-end test pyramid",
+      "Boundary value and equivalence partitioning",
+      "Regression testing",
+      "Bug reporting and reproduction steps",
+      "Exploratory testing"
+    ],
+    "practice": [
+      "Write a structured test plan for a core user flow",
+      "Design positive, negative, and boundary test cases",
+      "File a reproducible bug report with expected vs actual behavior",
+      "Execute a regression checklist after a code change"
+    ]
+  },
+  "Angular": {
+    "learn": [
+      "Standalone components and templates",
+      "Data binding and directives",
+      "Signals and reactive state",
+      "Services and dependency injection",
+      "Angular Router",
+      "Reactive Forms and validation",
+      "HttpClient and RxJS observables"
+    ],
+    "practice": [
+      "Build a standalone component with input and output bindings",
+      "Create a Reactive Form with custom validators",
+      "Fetch data via HttpClient inside an injectable service",
+      "Configure multi-view navigation with Angular Router"
+    ]
+  },
+  "Jira": {
+    "learn": [
+      "Issue types (Epic, Story, Task, Bug)",
+      "Workflow statuses and transitions",
+      "Backlog prioritization and grooming",
+      "Scrum and Kanban boards",
+      "JQL search queries",
+      "Sprint reporting and velocity"
+    ],
+    "practice": [
+      "Break an epic into estimable user stories with acceptance criteria",
+      "Configure board columns matching your team workflow",
+      "Write a JQL filter for open high-priority bugs",
+      "Link commits and pull requests to Jira issue keys"
+    ]
+  },
+  "Project Management": {
+    "learn": [
+      "Scope definition and milestones",
+      "Work breakdown structures",
+      "Estimation and dependency mapping",
+      "Risk identification and mitigation",
+      "Stakeholder communication",
+      "Retrospectives and continuous improvement"
+    ],
+    "practice": [
+      "Draft a one-page project charter with clear deliverables",
+      "Break a feature into ordered milestones with dependencies",
+      "Maintain a lightweight risk register with owners",
+      "Run a short milestone review and capture action items"
+    ]
+  },
+  "Kubernetes": {
+    "learn": [
+      "Pods, ReplicaSets, and Deployments",
+      "Services and ClusterIP networking",
+      "Ingress routing",
+      "ConfigMaps and Secrets",
+      "Liveness and readiness probes",
+      "Resource requests and limits",
+      "kubectl debugging commands"
+    ],
+    "practice": [
+      "Write Deployment and Service YAML manifests for a container",
+      "Inject environment configuration via a ConfigMap",
+      "Configure readiness and liveness probes",
+      "Inspect pods and logs with kubectl describe and kubectl logs"
+    ]
+  },
+  "Laravel": {
+    "learn": [
+      "Routing and controllers",
+      "Blade templating",
+      "Eloquent ORM and relationships",
+      "Database migrations and seeders",
+      "Form Request validation",
+      "Middleware and authentication",
+      "Feature testing with Artisan"
+    ],
+    "practice": [
+      "Create a migration, Eloquent model, and resource controller",
+      "Validate form input using a dedicated Form Request class",
+      "Render a list and detail view with Blade templates",
+      "Write a Laravel feature test covering CRUD routes"
+    ]
+  },
+  "Vue.js": {
+    "learn": [
+      "Single-File Components (SFCs)",
+      "Template syntax and directives",
+      "Composition API with ref and reactive",
+      "Computed properties and watchers",
+      "Props and custom events",
+      "Vue Router basics",
+      "State management with Pinia"
+    ],
+    "practice": [
+      "Build a reactive form component using Composition API",
+      "Derive filtered lists using computed properties",
+      "Pass state down with props and emit updates to a parent",
+      "Add client-side navigation with Vue Router"
+    ]
+  },
+  "Design": {
+    "learn": [
+      "Visual hierarchy and typography",
+      "Spacing grids and alignment",
+      "Color contrast and accessibility (WCAG)",
+      "User flows and wireframing",
+      "Component consistency",
+      "Usability feedback loops"
+    ],
+    "practice": [
+      "Sketch a low-fidelity wireframe for a primary user journey",
+      "Audit color contrast ratios on key UI controls",
+      "Establish a consistent spacing and type scale",
+      "Test a prototype with a peer and note friction points"
+    ]
+  },
+  "HTML": {
+    "learn": [
+      "HTML document structure",
+      "Semantic elements (header, nav, main, section)",
+      "Headings and text hierarchy",
+      "Links, lists, and tables",
+      "Forms, inputs, and labels",
+      "Native form validation attributes",
+      "ARIA landmarks and accessibility basics"
+    ],
+    "practice": [
+      "Build a semantic page layout without generic div wrappers",
+      "Create an accessible form with explicit label associations",
+      "Structure tabular data using thead, tbody, and th",
+      "Verify keyboard navigation across all interactive controls"
+    ]
+  },
+  "React Native": {
+    "learn": [
+      "Core components (View, Text, ScrollView, FlatList)",
+      "Flexbox styling with StyleSheet",
+      "Navigation stacks and tabs",
+      "Handling touch events and forms",
+      "Platform-specific code (iOS vs Android)",
+      "Async storage and API fetching"
+    ],
+    "practice": [
+      "Scaffold an Expo or React Native app and run on a simulator",
+      "Render a performant scrollable list with FlatList",
+      "Build a two-screen flow using React Navigation",
+      "Fetch remote data and display loading and empty states"
+    ]
+  },
+  "Linux": {
+    "learn": [
+      "Filesystem hierarchy and navigation",
+      "File permissions (chmod, chown)",
+      "Process management (ps, top, kill)",
+      "Standard streams, pipes, and redirection",
+      "Package management (apt/dnf)",
+      "Systemd services and logs (journalctl)",
+      "SSH and networking diagnostics"
+    ],
+    "practice": [
+      "Inspect running processes and open ports from the terminal",
+      "Chain text commands using pipes and redirection",
+      "Configure file permissions for a script and execute it",
+      "Check service logs using journalctl or tail"
+    ]
+  },
+  "Mobile": {
+    "learn": [
+      "Mobile lifecycle and app states",
+      "Touch ergonomics and responsive layouts",
+      "Offline caching and network resilience",
+      "Local secure storage",
+      "App permissions model",
+      "Build, signing, and store release basics"
+    ],
+    "practice": [
+      "Design a mobile-first screen layout with thumb-friendly targets",
+      "Handle offline and slow-network error states gracefully",
+      "Persist lightweight user preferences locally",
+      "Test your app across two different viewport sizes"
+    ]
+  },
+  "GitHub Actions": {
+    "learn": [
+      "Workflow YAML syntax and triggers",
+      "Jobs, runners, and steps",
+      "Dependency caching",
+      "Repository secrets and environment variables",
+      "Matrix builds",
+      "Uploading build artifacts"
+    ],
+    "practice": [
+      "Create a CI workflow running type-check and tests on pull requests",
+      "Cache package dependencies to speed up workflow runs",
+      "Use a repository secret safely without printing it to logs",
+      "Verify a failing test blocks the workflow check"
+    ]
+  },
+  "AI": {
+    "learn": [
+      "LLM capabilities and limitations",
+      "Tokens, context windows, and latency",
+      "Structured outputs and JSON schemas",
+      "Hallucination risks and grounding",
+      "Evaluation metrics and test sets",
+      "Graceful fallback design"
+    ],
+    "practice": [
+      "Call a hosted LLM API with a strict JSON schema",
+      "Validate and sanitize model outputs before displaying them",
+      "Build a deterministic fallback when the AI provider is unavailable",
+      "Test prompts against a small set of edge-case inputs"
+    ]
+  },
+  "Google Cloud": {
+    "learn": [
+      "Projects, billing, and IAM roles",
+      "Cloud Run serverless containers",
+      "Cloud Storage buckets",
+      "Cloud SQL managed databases",
+      "Secret Manager",
+      "Cloud Logging and Monitoring"
+    ],
+    "practice": [
+      "Deploy a containerized service to Cloud Run",
+      "Upload and retrieve objects from a Cloud Storage bucket",
+      "Mount a secret from Secret Manager into a service",
+      "Query structured request logs in Cloud Logging"
+    ]
+  },
+  "FastAPI": {
+    "learn": [
+      "Path operations and route parameters",
+      "Pydantic models for request validation",
+      "Response models and status codes",
+      "Dependency injection with Depends",
+      "Async endpoints",
+      "Middleware and error handlers",
+      "OpenAPI docs and TestClient"
+    ],
+    "practice": [
+      "Build CRUD endpoints with Pydantic request and response schemas",
+      "Inject a database session or service using Depends",
+      "Add custom validation error handling",
+      "Write integration tests using FastAPI TestClient"
+    ]
+  },
+  "Jenkins": {
+    "learn": [
+      "Declarative Jenkinsfile syntax",
+      "Agents, stages, and steps",
+      "Credentials management",
+      "Build triggers and webhooks",
+      "Post-build actions and notifications",
+      "Archiving test reports and artifacts"
+    ],
+    "practice": [
+      "Write a Declarative Jenkinsfile with build and test stages",
+      "Publish JUnit test results inside a pipeline",
+      "Inject a credential safely using withCredentials",
+      "Configure a post-failure notification step"
+    ]
+  },
+  "Data Analytics": {
+    "learn": [
+      "Data cleaning and handling missing values",
+      "Descriptive statistics and distributions",
+      "Metric definitions and KPIs",
+      "Cohort and trend analysis",
+      "Data visualization best practices",
+      "Communicating actionable insights"
+    ],
+    "practice": [
+      "Clean a raw CSV dataset and document data quality issues",
+      "Compute summary KPIs and period-over-period trends",
+      "Create clear charts answering two business questions",
+      "Write a concise findings brief backed by your numbers"
+    ]
+  },
+  "GraphQL": {
+    "learn": [
+      "Schema Definition Language (SDL)",
+      "Queries, mutations, and variables",
+      "Resolvers and context",
+      "Scalar, object, and input types",
+      "Error handling conventions",
+      "N+1 problem and DataLoader batching"
+    ],
+    "practice": [
+      "Define a GraphQL schema with two related types",
+      "Implement query and mutation resolvers",
+      "Test queries with variables in a GraphQL playground",
+      "Eliminate N+1 queries using batched loading"
+    ]
+  },
+  "Bootstrap": {
+    "learn": [
+      "12-column responsive grid system",
+      "Breakpoint classes",
+      "Utility classes for spacing and flex",
+      "Form controls and validation styles",
+      "Navigation bar and modal components",
+      "Customizing theme variables"
+    ],
+    "practice": [
+      "Build a responsive multi-column layout using the Bootstrap grid",
+      "Style a form with Bootstrap validation feedback",
+      "Add a responsive navbar collapsing on mobile screens",
+      "Customize primary theme colors cleanly"
+    ]
+  },
+  "Postman": {
+    "learn": [
+      "Collections and folders",
+      "Environments and variables",
+      "Authentication headers and tokens",
+      "Pre-request scripts",
+      "Automated response assertions",
+      "Running collections with Newman CLI"
+    ],
+    "practice": [
+      "Create a Postman collection for a REST API",
+      "Parameterize base URLs and tokens using environment variables",
+      "Add status code and JSON schema assertions to requests",
+      "Run the collection headlessly from the command line"
+    ]
+  },
+  "Django": {
+    "learn": [
+      "Project vs app structure",
+      "URL routing and views",
+      "Django ORM models and QuerySets",
+      "Migrations and Django Admin",
+      "Templates and forms",
+      "Built-in authentication",
+      "Testing with Django TestCase"
+    ],
+    "practice": [
+      "Create a Django app with models and run migrations",
+      "Register models in Django Admin with custom list display",
+      "Build list, detail, and form views with CSRF protection",
+      "Write Django TestCase tests for views and models"
+    ]
+  },
+  "Automation Testing": {
+    "learn": [
+      "Deterministic test design",
+      "Test fixtures and data isolation",
+      "Mocking external dependencies",
+      "Page Object pattern for UI tests",
+      "Flaky test prevention",
+      "CI integration and reporting"
+    ],
+    "practice": [
+      "Automate an end-to-end happy-path user journey",
+      "Isolate test state with fresh fixtures per test",
+      "Mock a third-party HTTP call to test error handling",
+      "Run the automated suite inside a CI pipeline"
+    ]
+  },
+  "Spring Boot": {
+    "learn": [
+      "Auto-configuration and starter dependencies",
+      "REST controllers with @RestController",
+      "Dependency injection and @Service beans",
+      "Spring Data JPA repositories",
+      "Validation with Bean Validation",
+      "application.properties profiles",
+      "Testing with MockMvc"
+    ],
+    "practice": [
+      "Generate a Spring Boot project with web and JPA starters",
+      "Expose CRUD REST endpoints backed by a repository",
+      "Validate request DTOs and return structured errors",
+      "Write MockMvc tests verifying HTTP status and payloads"
+    ]
+  },
+  "Terraform": {
+    "learn": [
+      "HCL syntax and providers",
+      "Resources and data sources",
+      "Variables, locals, and outputs",
+      "State files and remote backends",
+      "Plan, apply, and destroy workflow",
+      "Reusable modules"
+    ],
+    "practice": [
+      "Write a Terraform config provisioning a sandbox resource",
+      "Parameterize resource names with input variables and outputs",
+      "Inspect changes safely using terraform plan",
+      "Extract a repeated resource block into a local module"
+    ]
+  },
+  "SQLite": {
+    "learn": [
+      "Single-file embedded database architecture",
+      "SQLite type affinity",
+      "Foreign key enforcement (PRAGMA foreign_keys)",
+      "WAL mode and busy timeouts",
+      "Prepared statements and parameter binding",
+      "JSON1 functions"
+    ],
+    "practice": [
+      "Create a local SQLite database with foreign keys enabled",
+      "Use parameterized queries to prevent SQL injection",
+      "Store and update JSON fields using json_set",
+      "Write tests using isolated temporary SQLite files"
+    ]
+  },
+  "Firebase": {
+    "learn": [
+      "Firebase Authentication providers",
+      "Cloud Firestore collections and documents",
+      "Security Rules for access control",
+      "Firebase Hosting",
+      "Cloud Functions triggers",
+      "Local Emulator Suite"
+    ],
+    "practice": [
+      "Run the Firebase Emulator Suite locally",
+      "Implement email sign-in with Firebase Auth",
+      "Read and write user-scoped documents in Firestore",
+      "Write Firestore Security Rules restricting access to owners"
+    ]
+  },
+  "Figma": {
+    "learn": [
+      "Frames, grids, and constraints",
+      "Auto Layout",
+      "Reusable components and variants",
+      "Color and typography styles",
+      "Interactive prototyping links",
+      "Dev Mode inspection and handoff"
+    ],
+    "practice": [
+      "Create a reusable button component with default and hover variants",
+      "Build a responsive card layout using Auto Layout",
+      "Link three screens into a clickable prototype",
+      "Export design tokens and spacing specs for implementation"
+    ]
+  },
+  "Express.js": {
+    "learn": [
+      "Express app and Router setup",
+      "Route parameters and query strings",
+      "Middleware execution order",
+      "Body parsing (JSON and URL-encoded)",
+      "Error-handling middleware",
+      "Static assets and view rendering"
+    ],
+    "practice": [
+      "Build modular routes using express.Router",
+      "Write custom request logging and auth middleware",
+      "Validate request bodies and return 400/422 errors",
+      "Add centralized error-handling middleware"
+    ]
+  },
+  "API": {
+    "learn": [
+      "HTTP methods and status codes",
+      "Request headers, query params, and bodies",
+      "JSON serialization and schemas",
+      "Authentication and authorization patterns",
+      "Pagination, filtering, and rate limiting",
+      "Versioning and clear error contracts"
+    ],
+    "practice": [
+      "Design a clean API contract with endpoints and status codes",
+      "Implement consistent JSON error responses",
+      "Add input validation and authentication checks",
+      "Document example requests and responses"
+    ]
+  },
+  "Oracle": {
+    "learn": [
+      "Oracle SQL dialect and data types",
+      "Schemas, tablespaces, and users",
+      "Sequences and identity columns",
+      "PL/SQL blocks and stored procedures",
+      "Transactions and rollback segments",
+      "Execution plans and indexing"
+    ],
+    "practice": [
+      "Create normalized tables with constraints and identity keys",
+      "Write analytical SQL queries with window functions",
+      "Create a simple PL/SQL procedure handling an exception",
+      "Inspect a query execution plan to verify index usage"
+    ]
+  },
+  "Data Engineering": {
+    "learn": [
+      "ETL vs ELT pipeline patterns",
+      "Batch vs streaming ingestion",
+      "Schema evolution and data contracts",
+      "Idempotent and incremental loads",
+      "Data partitioning and columnar formats (Parquet)",
+      "Data quality checks and lineage"
+    ],
+    "practice": [
+      "Build an idempotent ingestion script from CSV/JSON to SQL",
+      "Add automated schema and null-value quality checks",
+      "Partition processed output by date",
+      "Document upstream sources and downstream tables"
+    ]
+  },
+  "Microservices": {
+    "learn": [
+      "Bounded contexts and service boundaries",
+      "Database-per-service ownership",
+      "Synchronous HTTP vs asynchronous events",
+      "Service discovery and API gateways",
+      "Timeouts, retries, and circuit breakers",
+      "Distributed tracing and correlation IDs"
+    ],
+    "practice": [
+      "Split a feature into two small services with clear API contracts",
+      "Propagate a correlation ID across service logs",
+      "Add request timeouts and graceful fallback behavior",
+      "Run both services together with Docker Compose"
+    ]
+  },
+  "Playwright": {
+    "learn": [
+      "Locators (getByRole, getByLabel, getByText)",
+      "Auto-waiting and web-first assertions",
+      "Browser contexts and isolated sessions",
+      "Form interactions and navigation tests",
+      "Network interception and mocking",
+      "Trace Viewer for debugging"
+    ],
+    "practice": [
+      "Write an end-to-end login and form submission test",
+      "Use accessible role-based locators instead of brittle CSS selectors",
+      "Mock an API failure to verify UI error messaging",
+      "Inspect a failed test run using Playwright Trace Viewer"
+    ]
+  },
+  "C++": {
+    "learn": [
+      "Compilation, headers, and CMake",
+      "Value semantics, pointers, and references",
+      "RAII and smart pointers (unique_ptr, shared_ptr)",
+      "STL containers and algorithms",
+      "Const correctness",
+      "Move semantics",
+      "Sanitizers (ASan/UBSan)"
+    ],
+    "practice": [
+      "Set up a CMake project compiling with -Wall -Wextra",
+      "Manage dynamic resources using std::unique_ptr",
+      "Process data using std::vector and STL algorithms",
+      "Run your binary with AddressSanitizer enabled"
+    ]
+  },
+  "REST API": {
+    "learn": [
+      "Resource-oriented URI design",
+      "HTTP verbs (GET, POST, PUT, PATCH, DELETE)",
+      "Idempotency and safe methods",
+      "HTTP status codes (200, 201, 204, 400, 404, 409)",
+      "Content negotiation and JSON payloads",
+      "Stateless authentication"
+    ],
+    "practice": [
+      "Design and implement CRUD REST endpoints for a core resource",
+      "Return accurate HTTP status codes for success and error cases",
+      "Add pagination and filtering query parameters",
+      "Write automated HTTP integration tests for every endpoint"
+    ]
+  },
+  "Jest": {
+    "learn": [
+      "Test suites (describe, test, expect)",
+      "Common matchers and async testing",
+      "Setup and teardown hooks",
+      "Mock functions (jest.fn) and spies",
+      "Module mocking",
+      "Code coverage reports"
+    ],
+    "practice": [
+      "Write unit tests for pure utility functions",
+      "Test an async function that resolves and rejects",
+      "Mock an HTTP client to test error fallback logic",
+      "Generate and inspect a coverage report"
+    ]
+  },
+  "Dart": {
+    "learn": [
+      "Sound null safety",
+      "Variables, final, and const",
+      "Classes, mixins, and extensions",
+      "Collections and spread operators",
+      "Futures and async/await",
+      "Streams",
+      "pubspec.yaml package management"
+    ],
+    "practice": [
+      "Create a Dart console app using dart create",
+      "Model nullable and non-nullable fields safely",
+      "Write an async function fetching and decoding JSON",
+      "Add unit tests using package:test"
+    ]
+  },
+  "Flutter": {
+    "learn": [
+      "Widget tree (Stateless vs Stateful)",
+      "Layout widgets (Row, Column, Stack, Expanded)",
+      "Navigation and routes",
+      "State management patterns",
+      "Forms and input validation",
+      "Async UI with FutureBuilder"
+    ],
+    "practice": [
+      "Build a responsive screen using Row, Column, and ListView",
+      "Create an interactive form with validation feedback",
+      "Render async API results with loading and error widgets",
+      "Write a Flutter widget test verifying UI state changes"
+    ]
+  },
+  "Android": {
+    "learn": [
+      "Activity and Fragment lifecycles",
+      "Jetpack Compose or XML layouts",
+      "ViewModel and state holders",
+      "Navigation component",
+      "Room local database",
+      "Permissions and Gradle builds"
+    ],
+    "practice": [
+      "Build a two-screen Android app with Navigation",
+      "Preserve UI state across rotation using a ViewModel",
+      "Persist items locally with Room",
+      "Run instrumented or unit tests via Gradle"
+    ]
+  },
+  "Machine Learning": {
+    "learn": [
+      "Supervised vs unsupervised learning",
+      "Train, validation, and test splits",
+      "Feature engineering and scaling",
+      "Overfitting, bias, and variance",
+      "Classification and regression metrics",
+      "Cross-validation",
+      "Model serialization and inference"
+    ],
+    "practice": [
+      "Prepare a clean dataset with train/test split",
+      "Train a baseline model and evaluate with appropriate metrics",
+      "Compare two feature sets using cross-validation",
+      "Export the trained model and run sample predictions"
+    ]
+  },
+  "Microsoft Power Platform": {
+    "learn": [
+      "Power Apps canvas vs model-driven apps",
+      "Power Automate flows and triggers",
+      "Dataverse tables and relationships",
+      "Connectors and data gateways",
+      "Environments and solutions",
+      "Governance and permissions"
+    ],
+    "practice": [
+      "Create a Dataverse table for tracking requests",
+      "Build a simple Power App form connected to the table",
+      "Automate an approval notification with Power Automate",
+      "Package components inside a managed solution"
+    ]
+  },
+  "RabbitMQ": {
+    "learn": [
+      "Producers, exchanges, queues, and consumers",
+      "Exchange types (direct, topic, fanout)",
+      "Message acknowledgments (ack/nack)",
+      "Durable queues and persistent messages",
+      "Dead-letter exchanges",
+      "Prefetch count and worker concurrency"
+    ],
+    "practice": [
+      "Run RabbitMQ locally and publish messages to a queue",
+      "Build a worker consumer with manual acknowledgments",
+      "Route messages by key using a topic exchange",
+      "Configure a dead-letter queue for failed jobs"
+    ]
+  },
+  "Azure DevOps": {
+    "learn": [
+      "Azure Repos and branch policies",
+      "YAML CI/CD Pipelines",
+      "Variable groups and secret variables",
+      "Environments and approval gates",
+      "Azure Boards work items",
+      "Pipeline artifacts"
+    ],
+    "practice": [
+      "Create an azure-pipelines.yml running build and tests",
+      "Publish test results to the Azure DevOps pipeline view",
+      "Configure a branch policy requiring CI pass before merge",
+      "Use a secret variable group in a deployment stage"
+    ]
+  },
+  "jQuery": {
+    "learn": [
+      "DOM selection and traversal",
+      "Event binding and delegation",
+      "DOM manipulation and class toggling",
+      "AJAX requests with $.ajax",
+      "Form serialization",
+      "Migrating legacy jQuery to vanilla JS"
+    ],
+    "practice": [
+      "Implement delegated click handlers for dynamic list items",
+      "Submit a form asynchronously and render the response",
+      "Toggle UI states cleanly with class helpers",
+      "Refactor a jQuery snippet to native fetch and querySelector"
+    ]
+  },
+  "Pandas": {
+    "learn": [
+      "Series and DataFrame fundamentals",
+      "Indexing and selection (loc, iloc)",
+      "Handling missing data and dtypes",
+      "Grouping and aggregation (groupby)",
+      "Merging and joining DataFrames",
+      "Time-series resampling",
+      "Reading and writing CSV/JSON/Parquet"
+    ],
+    "practice": [
+      "Load a messy CSV and clean null and duplicate rows",
+      "Merge two tables and compute grouped summary metrics",
+      "Resample time-series records by week or month",
+      "Export the cleaned dataset to Parquet or CSV"
+    ]
+  },
+  "MSSQL": {
+    "learn": [
+      "T-SQL syntax and data types",
+      "Schemas, constraints, and identity columns",
+      "Transactions and error handling (TRY/CATCH)",
+      "Clustered vs non-clustered indexes",
+      "Stored procedures and views",
+      "Execution plans"
+    ],
+    "practice": [
+      "Create normalized MSSQL tables with foreign keys",
+      "Write a T-SQL query using CTEs and window functions",
+      "Create a parameterized stored procedure with TRY/CATCH",
+      "Review an execution plan and add a covering index"
+    ]
+  },
+  "Selenium": {
+    "learn": [
+      "WebDriver setup and browser drivers",
+      "Element locators (ID, CSS, XPath)",
+      "Explicit waits vs implicit waits",
+      "Form input and click actions",
+      "Page Object Model",
+      "Headless execution in CI"
+    ],
+    "practice": [
+      "Automate a login and dashboard check in headless mode",
+      "Replace sleep calls with explicit WebDriverWait conditions",
+      "Extract page selectors into a Page Object class",
+      "Capture a screenshot automatically on test failure"
+    ]
+  },
+  "Grafana": {
+    "learn": [
+      "Data sources (Prometheus, Loki, SQL)",
+      "Dashboard panels and visualizations",
+      "Query editor and transformations",
+      "Dashboard variables and templating",
+      "Alert rules and notification channels",
+      "Dashboard JSON provisioning"
+    ],
+    "practice": [
+      "Connect a metrics or SQL data source to Grafana",
+      "Build a dashboard with latency, error rate, and throughput panels",
+      "Add a template variable to filter by environment",
+      "Configure an alert rule for elevated error rates"
+    ]
+  },
+  "Tailwind": {
+    "learn": [
+      "Utility-first CSS workflow",
+      "Spacing, color, and typography scales",
+      "Flexbox and Grid utility classes",
+      "Responsive breakpoint prefixes",
+      "Hover, focus, and dark mode variants",
+      "Theme customization in config"
+    ],
+    "practice": [
+      "Style a responsive card grid using Tailwind utilities",
+      "Add accessible focus-visible rings to buttons and inputs",
+      "Build a mobile-first header adapting at md and lg breakpoints",
+      "Extract repeated styles cleanly using component templates"
+    ]
+  },
+  "Scrum": {
+    "learn": [
+      "Scrum roles (Product Owner, Scrum Master, Developers)",
+      "Product and Sprint Backlogs",
+      "Sprint planning and estimation",
+      "Daily standups",
+      "Sprint Review and Retrospective",
+      "Definition of Done"
+    ],
+    "practice": [
+      "Write a clear Definition of Done for a software team",
+      "Slice a large feature into vertical sprint-sized stories",
+      "Facilitate a mock sprint planning session with priorities",
+      "Run a retrospective capturing what went well and one improvement"
+    ]
+  },
+  "WordPress": {
+    "learn": [
+      "Posts, pages, and custom post types",
+      "Themes and block templates",
+      "Plugins, hooks, actions, and filters",
+      "WordPress REST API",
+      "Security, nonces, and sanitization",
+      "Backup and update hygiene"
+    ],
+    "practice": [
+      "Register a custom post type inside a lightweight plugin",
+      "Modify rendered output safely using a WordPress filter hook",
+      "Fetch published posts via the WordPress REST API",
+      "Sanitize and validate a custom settings form with nonces"
+    ]
+  },
+  "Claude Code": {
+    "learn": [
+      "Repository context and CLAUDE.md instructions",
+      "Scoping tasks and planning before edits",
+      "Tool permissions and safety boundaries",
+      "Iterative test-driven verification loops",
+      "Reviewing diffs and catching regressions",
+      "Custom commands and hooks"
+    ],
+    "practice": [
+      "Create a concise CLAUDE.md documenting project conventions",
+      "Use plan-then-implement workflow on a small feature",
+      "Run automated tests after every agent edit to verify correctness",
+      "Review git diff line-by-line before committing changes"
+    ]
+  },
+  "Golang": {
+    "learn": [
+      "Go modules (go.mod) and packages",
+      "Structs, slices, and maps",
+      "Interfaces and composition",
+      "Explicit error handling",
+      "Goroutines and channels",
+      "net/http standard library",
+      "Table-driven tests with go test"
+    ],
+    "practice": [
+      "Initialize a Go module and build a JSON HTTP handler",
+      "Model domain data with structs and JSON tags",
+      "Process concurrent tasks safely with goroutines and channels",
+      "Write table-driven unit tests and run go test ./..."
+    ]
+  },
+  "Bash": {
+    "learn": [
+      "Shell variables and quoting rules",
+      "Exit codes and set -euo pipefail",
+      "Conditionals and loops",
+      "Pipes, redirection, and subshells",
+      "Functions and positional arguments",
+      "Text tools (grep, awk, sed, cut)"
+    ],
+    "practice": [
+      "Write a safe automation script starting with set -euo pipefail",
+      "Parse command-line arguments and validate required inputs",
+      "Filter and summarize log output using pipes",
+      "Lint your script with shellcheck"
+    ]
+  },
+  "iOS": {
+    "learn": [
+      "Swift fundamentals and optionals",
+      "SwiftUI views and state (@State, @Observable)",
+      "NavigationStack",
+      "Networking with URLSession and Codable",
+      "App lifecycle and persistence",
+      "XCTest basics"
+    ],
+    "practice": [
+      "Build a list-and-detail interface using SwiftUI NavigationStack",
+      "Decode a JSON API response using Codable",
+      "Manage view state with @State and @Observable",
+      "Write unit tests for your model decoding logic"
+    ]
+  },
+  "AWS S3": {
+    "learn": [
+      "Buckets, keys, and prefixes",
+      "Bucket policies and Block Public Access",
+      "Presigned URLs for uploads and downloads",
+      "Versioning and lifecycle rules",
+      "Server-side encryption",
+      "Static website hosting"
+    ],
+    "practice": [
+      "Create a private S3 bucket with public access blocked",
+      "Generate a short-lived presigned URL for file upload",
+      "Upload and retrieve objects via AWS SDK",
+      "Configure a lifecycle rule to expire old temporary files"
+    ]
+  },
+  "Vite": {
+    "learn": [
+      "Native ESM dev server and HMR",
+      "vite.config.ts configuration",
+      "Environment variables (VITE_ prefix)",
+      "Static asset handling",
+      "Production builds with Rollup",
+      "Plugin ecosystem"
+    ],
+    "practice": [
+      "Scaffold a frontend project with Vite",
+      "Configure a dev server proxy to a local backend API",
+      "Use environment variables across dev and prod builds",
+      "Inspect bundle sizes after running vite build"
+    ]
+  },
+  "NumPy": {
+    "learn": [
+      "ndarray creation and dtypes",
+      "Indexing, slicing, and boolean masks",
+      "Vectorized arithmetic operations",
+      "Broadcasting rules",
+      "Aggregations along axes",
+      "Reshaping and linear algebra basics"
+    ],
+    "practice": [
+      "Replace a Python loop with vectorized NumPy array math",
+      "Filter and normalize numeric columns using boolean masks",
+      "Compute row and column statistics using axis arguments",
+      "Benchmark vectorized vs loop runtime on 100k elements"
+    ]
+  },
+  "Flask": {
+    "learn": [
+      "Application factory and Blueprints",
+      "Routes, request context, and JSON responses",
+      "Jinja2 templates",
+      "Configuration and environment loading",
+      "Error handlers",
+      "Testing with Flask test_client"
+    ],
+    "practice": [
+      "Structure a Flask app with an application factory and Blueprint",
+      "Build JSON endpoints with input validation",
+      "Add custom 404 and 500 JSON error handlers",
+      "Write pytest tests using app.test_client()"
+    ]
+  },
+  "Microsoft Power BI": {
+    "learn": [
+      "Power Query data ingestion and cleaning",
+      "Star schema data modeling",
+      "Relationships and filter direction",
+      "DAX measures vs calculated columns",
+      "Interactive report visuals and slicers",
+      "Publishing and scheduled refresh"
+    ],
+    "practice": [
+      "Import and clean two datasets in Power Query",
+      "Connect fact and dimension tables in a star schema",
+      "Write DAX measures for totals and period-over-period growth",
+      "Build an interactive dashboard page with slicers"
+    ]
+  },
+  "LangChain": {
+    "learn": [
+      "Prompt templates and chat models",
+      "Structured output parsers",
+      "Runnables and LCEL chains",
+      "Document loaders and text splitters",
+      "Vector store retrievers",
+      "Tool calling and tracing"
+    ],
+    "practice": [
+      "Build a typed chain returning structured JSON output",
+      "Index local markdown documents into a vector store retriever",
+      "Wire a retrieval chain answering questions with citations",
+      "Add fallback handling when the model call fails"
+    ]
+  },
+  "Kotlin": {
+    "learn": [
+      "Null safety (?, ?:, let)",
+      "Data classes and sealed classes",
+      "Extension functions",
+      "Collection operations",
+      "Coroutines and suspend functions",
+      "Gradle Kotlin DSL"
+    ],
+    "practice": [
+      "Model domain states using sealed and data classes",
+      "Transform collections with map, filter, and groupBy",
+      "Run concurrent async work using Kotlin coroutines",
+      "Write unit tests verifying null-safe edge cases"
+    ]
+  },
+  "Cypress": {
+    "learn": [
+      "Test structure and command chaining",
+      "Automatic waiting and assertions",
+      "Custom commands",
+      "Network stubbing with cy.intercept",
+      "Fixtures and session caching",
+      "Running headless in CI"
+    ],
+    "practice": [
+      "Write an end-to-end test covering form submission",
+      "Stub an API response with cy.intercept to test error states",
+      "Create a reusable login command with cy.session",
+      "Run the Cypress suite headlessly via CLI"
+    ]
+  },
+  "AWS Lambda": {
+    "learn": [
+      "Handler signature and event payloads",
+      "Execution role and IAM permissions",
+      "Timeout, memory, and cold starts",
+      "Environment variables",
+      "API Gateway and S3 triggers",
+      "CloudWatch logging"
+    ],
+    "practice": [
+      "Write and test a Lambda handler function locally",
+      "Connect a Lambda function to an HTTP API Gateway route",
+      "Log structured JSON events to CloudWatch",
+      "Handle invalid input payloads with clean error responses"
+    ]
+  },
+  "GitLab": {
+    "learn": [
+      "Merge Requests and code review rules",
+      ".gitlab-ci.yml stages and jobs",
+      "Runners and Docker executors",
+      "CI/CD variables and protected secrets",
+      "Caching and artifacts",
+      "Environments and deployments"
+    ],
+    "practice": [
+      "Create a .gitlab-ci.yml with lint and test stages",
+      "Cache dependency directories between pipeline runs",
+      "Configure merge request approvals and pipeline checks",
+      "Upload test reports as pipeline artifacts"
+    ]
+  },
+  "Agile": {
+    "learn": [
+      "Iterative delivery and small batches",
+      "User stories and acceptance criteria",
+      "Backlog prioritization",
+      "Continuous feedback loops",
+      "WIP limits and flow",
+      "Inspect and adapt ceremonies"
+    ],
+    "practice": [
+      "Write three vertical user stories with clear acceptance criteria",
+      "Prioritize a backlog by user value and risk",
+      "Deliver a small working increment and gather feedback",
+      "Document one process adjustment after an iteration"
+    ]
+  },
+  "MS 365": {
+    "learn": [
+      "Microsoft 365 tenant and licensing basics",
+      "SharePoint sites and document libraries",
+      "Teams channels and collaboration governance",
+      "Exchange Online mail flow basics",
+      "Microsoft Graph API overview",
+      "Security and MFA baselines"
+    ],
+    "practice": [
+      "Organize a SharePoint document library with metadata columns",
+      "Configure role-based sharing permissions on a workspace",
+      "Query sample user or calendar data via Graph Explorer",
+      "Verify MFA and conditional access hygiene"
+    ]
+  },
+  "JWT": {
+    "learn": [
+      "Header, payload, and signature structure",
+      "Standard claims (sub, exp, iat, iss)",
+      "Symmetric (HS256) vs asymmetric (RS256) signing",
+      "Token verification and expiration checks",
+      "Access vs refresh token patterns",
+      "Safe storage (HttpOnly cookies vs localStorage)"
+    ],
+    "practice": [
+      "Sign and verify a short-lived JWT on the server",
+      "Reject expired or tampered tokens with HTTP 401",
+      "Protect an API route with JWT verification middleware",
+      "Inspect token claims without trusting unverified payloads"
+    ]
+  },
+  "JSON": {
+    "learn": [
+      "JSON data types (objects, arrays, primitives)",
+      "Strict syntax rules and escaping",
+      "Serialization and parsing",
+      "JSON Schema validation",
+      "Designing clean nested payloads",
+      "Handling malformed JSON safely"
+    ],
+    "practice": [
+      "Design a consistent JSON contract for an API resource",
+      "Write a JSON Schema validating required fields and types",
+      "Safely parse untrusted JSON with error handling",
+      "Transform and filter JSON data from the command line"
+    ]
+  },
+  "Prompt Engineering": {
+    "learn": [
+      "System vs user prompt roles",
+      "Clear constraints and output formatting",
+      "Few-shot examples",
+      "Structured JSON schema prompting",
+      "Prompt injection defense",
+      "Iterative prompt evaluation"
+    ],
+    "practice": [
+      "Write a system prompt enforcing strict JSON output",
+      "Compare zero-shot vs few-shot accuracy on 5 test inputs",
+      "Add input-as-data boundaries against prompt injection",
+      "Measure output consistency across edge-case inputs"
+    ]
+  },
+  "AI Engineering": {
+    "learn": [
+      "LLM API integration and streaming",
+      "Structured outputs and schema validation",
+      "Retrieval-augmented generation architecture",
+      "Tool and function calling",
+      "Latency, token budgets, and caching",
+      "Automated evals and regression checks",
+      "Fallback and reliability patterns"
+    ],
+    "practice": [
+      "Build an end-to-end LLM feature with strict output validation",
+      "Add timeout, retry, and deterministic fallback behavior",
+      "Create a small eval suite checking output quality",
+      "Log latency and error rates without storing secrets"
+    ]
+  },
+  "RAG": {
+    "learn": [
+      "Document ingestion and chunking strategies",
+      "Text embeddings",
+      "Vector similarity search",
+      "Hybrid retrieval and reranking",
+      "Context assembly and citations",
+      "Evaluating retrieval precision and groundedness"
+    ],
+    "practice": [
+      "Chunk a set of local documents with overlap",
+      "Generate embeddings and index them in a vector store",
+      "Retrieve top-k chunks and ground an LLM answer with citations",
+      "Test queries where the answer is absent to prevent hallucination"
+    ]
+  },
+  "OpenAI API": {
+    "learn": [
+      "API authentication and key hygiene",
+      "Responses API request structure",
+      "Structured Outputs with JSON Schema",
+      "Tool and function calling",
+      "Streaming responses",
+      "Rate limits, timeouts, and error handling"
+    ],
+    "practice": [
+      "Call the Responses API with a strict JSON schema",
+      "Validate parsed responses before using them in your app",
+      "Handle 429 and timeout errors with a clean fallback",
+      "Write mocked unit tests covering success and failure paths"
+    ]
+  },
+  "GitHub Copilot": {
+    "learn": [
+      "Inline completions and context windows",
+      "Copilot Chat for refactoring and explanations",
+      "Custom repository instructions",
+      "Generating unit tests from specs",
+      "Reviewing AI-generated code for security and correctness"
+    ],
+    "practice": [
+      "Add repository instructions guiding coding conventions",
+      "Use Copilot to scaffold unit tests for an existing module",
+      "Audit and refine generated code for edge cases",
+      "Verify all changes with your project linter and test suite"
+    ]
+  },
+  "Nest.js": {
+    "learn": [
+      "Modules, controllers, and providers",
+      "Dependency injection",
+      "DTOs and class-validator pipes",
+      "Guards for authentication",
+      "Exception filters",
+      "Testing with @nestjs/testing"
+    ],
+    "practice": [
+      "Create a feature module with controller and service",
+      "Validate request DTOs using ValidationPipe",
+      "Protect a route with a custom AuthGuard",
+      "Write unit and e2e tests using Test.createTestingModule"
+    ]
+  },
+  "Tableau": {
+    "learn": [
+      "Connecting data sources and joins",
+      "Dimensions vs measures",
+      "Calculated fields and level-of-detail expressions",
+      "Filters, parameters, and sets",
+      "Interactive dashboards and actions",
+      "Formatting for clear storytelling"
+    ],
+    "practice": [
+      "Connect a clean dataset and build three distinct charts",
+      "Create a calculated field for a core business KPI",
+      "Assemble an interactive dashboard with cross-filtering actions",
+      "Add a parameter control letting viewers toggle metrics"
+    ]
+  },
+  ".NET Core": {
+    "learn": [
+      "ASP.NET Core middleware pipeline",
+      "Minimal APIs and controllers",
+      "Dependency injection lifetimes",
+      "Entity Framework Core basics",
+      "Configuration and user secrets",
+      "Integration testing with WebApplicationFactory"
+    ],
+    "practice": [
+      "Build a Minimal API with typed endpoints and validation",
+      "Persist entities with EF Core and migrations",
+      "Store local secrets safely with dotnet user-secrets",
+      "Write integration tests using WebApplicationFactory"
+    ]
+  }
+}

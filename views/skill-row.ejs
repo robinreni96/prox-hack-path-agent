@@ -1,0 +1,15 @@
+<div class="skill-row">
+  <select name="skillId" aria-label="Skill">
+    <option value="">Select a skill</option>
+    <% for (const skill of catalog) { %>
+      <option value="<%= skill.id %>" <%= entry?.id === skill.id ? "selected" : "" %>><%= skill.name %></option>
+    <% } %>
+  </select>
+  <select name="level" aria-label="Skill level">
+    <option value="">Choose level</option>
+    <% for (const level of levels) { %>
+      <option <%= entry?.level === level ? "selected" : "" %>><%= level %></option>
+    <% } %>
+  </select>
+  <button type="button" class="remove" aria-label="Remove skill" title="Remove skill">×</button>
+</div>

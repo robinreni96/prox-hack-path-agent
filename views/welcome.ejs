@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><%- include("head", {title: "Start your profile"}) %></head><body>
+<%- include("navigation") %><main>
+<aside class="intro"><h1>Your learning <br><em>profile.</em></h1><p>Map what you already know and where you want to go.</p></aside>
+<div class="panel"><% if (reset) { %><p class="notice" role="status">Your learner profile has been reset.</p><% } %>
+<h2>Start your profile</h2>
+<a class="start-option" href="/?start=resume"><strong>Import a résumé →</strong><span>Extract skills and a summary of your work and projects.</span></a>
+<a class="start-option" href="/?start=manual"><strong>Enter details manually →</strong><span>Choose your skills and describe your experience.</span></a>
+</div></main></body></html>

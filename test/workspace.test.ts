@@ -178,4 +178,8 @@ test("account onboarding, profile isolation, management and reset", async (t) =>
   assert.equal((await (await get("/api/profile", alice)).json()).goal, prior.goal);
   await post("/logout", {}, fresh);
   assert.equal((await get("/api/profile", fresh)).status, 401);
+  assert.equal((await post(userPath + "/delete", {}, alice)).status, 403);
+  assert.equal((await post(userPath + "/delete", {}, admin)).status, 303);
+  assert.equal((await post("/login", credentials)).status, 401);
+  assert.doesNotMatch(await (await get("/admin", admin)).text(), /Robert/);
 });

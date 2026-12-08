@@ -36,12 +36,17 @@
               <td><%= member.active ? "Active" : "Disabled" %></td>
               <td>
                 <% if (member.role === "learner") { %>
-                  <a href="/admin/users/<%= member.id %>/edit">Edit user</a>
-                  <form method="post" action="/admin/users/<%= member.id %>/access">
-                    <button class="text-button" name="access" value="<%= member.active ? 'disable' : 'enable' %>">
-                      <%= member.active ? "Disable" : "Enable" %> access
-                    </button>
-                  </form>
+                  <div class="admin-row-actions">
+                    <a href="/admin/users/<%= member.id %>/edit">Edit user</a>
+                    <form method="post" action="/admin/users/<%= member.id %>/access">
+                      <button class="text-button" name="access" value="<%= member.active ? 'disable' : 'enable' %>">
+                        <%= member.active ? "Disable" : "Enable" %> access
+                      </button>
+                    </form>
+                    <form method="post" action="/admin/users/<%= member.id %>/delete" onsubmit="return window.confirm('Delete this user and their entire workspace? This cannot be undone.')">
+                      <button class="text-button danger-button" type="submit">Delete user</button>
+                    </form>
+                  </div>
                 <% } %>
               </td>
             </tr>

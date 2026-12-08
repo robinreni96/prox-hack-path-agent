@@ -151,3 +151,24 @@ accounts.post("/admin/users/:id/access", (req, res) => {
   }
   res.redirect(303, "/admin");
 });
+accounts.post("/admin/users/:id/delete", (req, res) => {
+  const id = String(req.params.id);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const target = db.prepare("SELECT id FROM accounts WHERE id=? AND role='learner'").get(id);
+    if (!target) {
+      db.exec("ROLLBACK");
+      return res.status(400).send("Select a learner account.");
+    }
+    db.prepare("DELETE FROM sessions WHERE account_id=?").run(id);
+    db.prepare("DELETE FROM learning_paths WHERE account_id=?").run(id);
+    db.prepare("DELETE FROM gap_analyses WHERE account_id=?").run(id);
+    db.prepare("DELETE FROM learner_profiles WHERE account_id=?").run(id);
+    db.prepare("DELETE FROM accounts WHERE id=? AND role='learner'").run(id);
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+  res.redirect(303, "/admin");
+});

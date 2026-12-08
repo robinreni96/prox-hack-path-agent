@@ -134,12 +134,17 @@ Administrators can toggle AI/LLM features on or off for all users at any time fr
 │   ├── goals.ts         # Learning goal suggestions (AI + starter fallback)
 │   ├── gaps.ts          # Skill-graph traversal and AI-enhanced gap analysis
 │   ├── path.ts          # Learning path generation, checklist progress, and reconciliation
-│   ├── gemini.ts        # Unified LLM provider connector
+│   ├── llm.ts           # Unified LLM provider connector (OpenAI-compatible, Gemini, OpenAI, Anthropic)
+│   ├── gemini.ts        # Gemini JSON-schema client
 │   ├── credentials.ts   # Password hashing and username validation
 │   └── make-admin.ts    # CLI script to bootstrap/promote an admin account
 ├── views/               # EJS templates (dashboard, profile, goal, gaps, path, admin, auth)
 ├── public/              # Static CSS and client-side JS
 ├── test/                # Node test runner unit and integration tests
+├── .worklog/
+│   ├── README.md        # Architecture & engineering decision log
+│   └── sessions/        # Sanitized OpenCode session logs
+├── agent.md             # Setup & development guide for contributors and coding agents
 ├── skills.json          # 100-skill taxonomy graph (id, name, parent_id)
 ├── skill-topics.json    # Curated learn & practice checklists for all 100 skills
 ├── Dockerfile           # Production container image (Node 24 slim, non-root)
@@ -152,3 +157,11 @@ Administrators can toggle AI/LLM features on or off for all users at any time fr
 - `GET /api/profile` — Returns the signed-in learner's skills (with names/levels), experience, and goal (`404` if incomplete).
 - `GET /api/gaps` — Returns the learner's saved/computed skill gap analysis (`missing` and `covered` skills).
 - `GET /api/path` — Returns the learner's learning path steps, checklist state, change summary, and computed `progress`.
+
+---
+
+## Agent Files, Work Log & Session Logs
+
+- **Agent setup guide:** [`agent.md`](agent.md)
+- **Decision log:** [`.worklog/README.md`](.worklog/README.md)
+- **Session logs (sanitized):** Available in [`.worklog/sessions/`](.worklog/sessions/) (`session-1-llm-workflow.json` and `session-2-agent-setup-and-llm-connector.json`), with local paths, emails, usernames, IDs, and secrets scrubbed.

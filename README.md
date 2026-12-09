@@ -2,6 +2,8 @@
 
 Pathfolio is a web application for building personalized learning paths in unfamiliar tech stacks. It combines a structured skill graph (`skills.json`) and curated skill knowledge base (`skill-topics.json`) with optional LLM/AI enhancements and full deterministic fallbacks.
 
+Demo Video: https://www.loom.com/share/f10466d423e34f8498104d0661f2f669
+
 ## Tech Stack
 
 - **Runtime:** Node.js 24+ (native TypeScript execution & `node:sqlite`)
